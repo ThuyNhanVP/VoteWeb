@@ -20,14 +20,14 @@
                         <p class="mb-1"><strong>Cuộc bầu cử:</strong> {{ $vote->election->title }}</p>
                         <p class="mb-0"><strong>Bỏ phiếu cho:</strong> {{ $vote->candidate->full_name }}</p>
                     </div>
-                    <p class="mb-0 text-muted">Mã giao dịch: <code>{{ $vote->vote_hash }}</code></p>
+                    <p class="mb-0 text-muted">Mã phiếu: <code>{{ $vote->vote_hash }}</code></p>
                 </div>
 
                 <div class="card bg-light mb-4">
                     <div class="card-body">
                         <p class="mb-2"><strong>Thông tin:</strong></p>
                         <ul class="list-unstyled">
-                            <li><i class="bi bi-coin me-2"></i>Mã phiếu: <code>{{ $vote->vote_hash }}</code></li>
+                            <li>Mã phiếu: <code>{{ $vote->vote_hash }}</code></li>
                             <li><i class="bi bi-calendar me-2"></i>Thời gian: {{ $vote->voted_at?->format('d/m/Y H:i:s') }}</li>
                             <li><i class="bi bi-link me-2"></i>Blockchain block sẽ được tạo sau khi mining</li>
                         </ul>

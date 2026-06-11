@@ -39,12 +39,18 @@ class BlockchainService
         $lastBlock = $this->blockchain->getLastBlock();
 
         if ($lastBlock === null) {
+            // Tạo và lưu genesis block vào database
             $lastBlock = Block::createGenesis();
             $lastBlock = $this->blockchain->mineBlock($lastBlock);
             $this->blockchain->addBlock($lastBlock);
+            
+            // Lưu genesis block vào database
+            $genesisData = $lastBlock->toArray();
+            BlockchainBlock::create($genesisData);
         }
 
-        $index = count($this->blockchain->getChain());
+        // Tính index dựa trên block cuối cùng, không phải count
+        $index = $lastBlock->index + 1;
         $timestamp = Carbon::now()->toIso8601String();
         $voterHash = hash('sha256', (string) $vote->voter_id . $vote->election_id);
         $previousHash = $lastBlock->hash;
@@ -66,7 +72,9 @@ class BlockchainService
         $this->blockchain->addBlock($newBlock);
 
         // Lưu vào database
-        $blockchainBlock = BlockchainBlock::create($newBlock->toArray());
+        $blockData = $newBlock->toArray();
+        $blockData['vote_id'] = $vote->id;
+        $blockchainBlock = BlockchainBlock::create($blockData);
 
         return $blockchainBlock;
     }
@@ -133,11 +141,19 @@ class BlockchainService
     }
 
     /**
-     * Đếm số blocks trong blockchain.
+     * Đếm tổng số blocks trong blockchain (bao gồm cả genesis block).
      */
     public function getBlockCount(): int
     {
         return BlockchainBlock::count();
+    }
+
+    /**
+     * Đếm số blocks có vote (không bao gồm genesis block) - phù hợp với dữ liệu hiển thị trên UI.
+     */
+    public function getVoteBlockCount(): int
+    {
+        return BlockchainBlock::whereNotNull('vote_id')->count();
     }
 
     /**

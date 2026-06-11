@@ -19,6 +19,7 @@ class BlockchainExplorerController extends Controller
     public function index(Request $request)
     {
         $query = BlockchainBlock::with(['election', 'candidate'])
+            ->whereNotNull('vote_id')
             ->orderBy('index', 'desc');
 
         if ($request->has('election_id')) {
@@ -28,7 +29,8 @@ class BlockchainExplorerController extends Controller
         $blocks = $query->paginate(20);
 
         $isValid = $this->blockchainService->verifyChain();
-        $totalBlocks = $this->blockchainService->getBlockCount();
+        // Đếm số blocks có vote (không bao gồm genesis) để phù hợp với dữ liệu hiển thị trên bảng
+        $totalBlocks = $this->blockchainService->getVoteBlockCount();
 
         return view('admin.blockchain.index', compact('blocks', 'isValid', 'totalBlocks'));
     }
