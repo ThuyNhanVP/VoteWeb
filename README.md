@@ -63,19 +63,6 @@ Hệ thống bầu cử dựa trên Laravel kết hợp cơ chế lưu trữ gia
 - scripts — helper scripts (init_blockchain.php, debug_blockchain.php, ...)
 - public — public assets
 
-## API (tóm tắt)
-- POST /api/register — đăng ký
-- POST /api/login — đăng nhập (trả token)
-- POST /api/logout — đăng xuất (auth:sanctum)
-- GET /api/elections — danh sách elections
-- GET /api/elections/{id} — chi tiết election
-- GET /api/elections/{id}/results — kết quả election
-- GET /api/candidates — danh sách candidates
-- POST /api/elections/{id}/vote — thực hiện vote (auth:sanctum)
-- GET /api/votes/history — lịch sử (auth:sanctum)
-- GET /api/blockchain — danh sách blocks (auth:sanctum)
-(Tham khảo chi tiết controller trong app/Http/Controllers/Api)
-
 ## Cấu hình môi trường (gợi ý .env)
 - APP_ENV=local/production
 - DB_CONNECTION=mysql
@@ -96,13 +83,6 @@ Hệ thống bầu cử dựa trên Laravel kết hợp cơ chế lưu trữ gia
 7. Cấu hình Supervisor cho queue workers
 8. Cấu hình cron: * * * * * cd /path && php artisan schedule:run >> /dev/null 2>&1
 
-## Worker / Scheduler
-- Worker: php artisan queue:work --sleep=3 --tries=3
-- Scheduler: php artisan schedule:run (kịch bản cron hàng phút)
-
-## Mail
-Cấu hình mail trong .env (SMTP, SES, ...). Kiểm tra MAIL_MAILER, MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD.
-
 ## Storage
 - php artisan storage:link
 - Kiểm tra quyền truy cập (storage/ và bootstrap/cache)
@@ -110,7 +90,3 @@ Cấu hình mail trong .env (SMTP, SES, ...). Kiểm tra MAIL_MAILER, MAIL_HOST,
 ## Testing
 - php artisan test
 - Thêm test vào thư mục tests/
-
-## Tài liệu thêm
-- README này tóm tắt cấu trúc và hướng dẫn cơ bản. Xem các file trong /docs và các controller để hiểu chi tiết luồng nghiệp vụ.
-- Các scripts trong /scripts hỗ trợ khởi tạo và kiểm tra blockchain nội bộ.
