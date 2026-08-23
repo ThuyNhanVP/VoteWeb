@@ -1,92 +1,30 @@
-# BlockChain Voting System
+## 🛠️ Cách cài đặt và chạy dự án  
 
-## Tổng quan
-Hệ thống bầu cử dựa trên Laravel kết hợp cơ chế lưu trữ giao dịch/phiếu bầu vào blockchain nội bộ để đảm bảo tính toàn vẹn dữ liệu. Hỗ trợ giao diện admin để quản lý voters, candidates, elections; giao diện voter để bỏ phiếu; API cho ứng dụng client; và module explorer để kiểm tra chuỗi khối.
-
-## Tính năng chính
-- Authentication: web (session) và API (Sanctum).
-- Authorization: Roles & Permissions (RBAC) — super_admin, admin, voter.
-- Quản lý: Voters, Candidates, Elections (CRUD).
-- Quy trình bầu cử: mở/đóng election, thêm/xóa candidate cho election.
-- Voting: bỏ phiếu, lưu vote_hash, biên lai (receipt), lịch sử vote.
-- Giao dịch & Blockchain: lưu giao dịch, mining metadata, explorer để xác minh chuỗi.
-- Activity log: ghi lại hành động người dùng (login, create, update, delete, password change).
-- Dashboard: thống kê kết quả, tổng phiếu, tỷ lệ tham gia.
-- Frontend: Vite + TailwindCSS.
-- Scripts: helper để khởi tạo / debug blockchain.
-- API endpoints cho client (public & protected).
-
-## Công nghệ
-- PHP 8.3, Laravel 13.x
-- MySQL (hoặc RDBMS tương thích)
-- Vite, TailwindCSS
-- Laravel Sanctum (API authentication)
-- PHPUnit (testing)
-- Queue (sẵn sàng dùng với Supervisor)
-- Optional: Redis (cấu hình nếu cần)
-
-## Yêu cầu hệ thống
-- PHP >= 8.3
-- Composer
-- Node >= 18, npm
-- MySQL 8+ (hoặc MariaDB tương thích)
-- Git
-
-## Cài đặt nhanh (developer)
-1. Clone repository
-   git clone <repo-url> && cd BlockChain
-2. Cài dependencies PHP
-   composer install
-3. Cài dependencies JS
-   npm install
-4. Cấu hình môi trường
+1. Clone project về máy:  
+   ```bash
+   git clone https://github.com...
+   cd ...
+2. Cài đặt package:
+   ```bash
+    composer install
+    npm install
+    npm run dev
+3. Tạo file .env:
+   ```bash
    cp .env.example .env
+4. Generate key:
+   ```bash
    php artisan key:generate
-   Thiết lập DB trong .env
-5. Chạy migration & seeder
+5. Tạo database trong MySQL, sau đó cấu hình trong file .env:
+   ```makefile
+    DB_DATABASE=  
+    DB_USERNAME=root  
+    DB_PASSWORD=
+6. Chạy migration:
+   ```bash
    php artisan migrate
-   php artisan db:seed
-6. Chạy dev server & build assets
-   npm run dev
-   hoặc build production: npm run build
-7. Start app
+7. Khởi động server:
+   ```bash
    php artisan serve
-
-## Cấu trúc thư mục chính
-- app/Models — Eloquent models (User, Voter, Candidate, Election, Vote, Transaction, BlockchainBlock, ActivityLog,...)
-- app/Http/Controllers — Controllers (Admin, Voter, Api, Auth)
-- app/Services — Business logic (AuthService, ElectionService, VoteService, BlockchainService, ActivityLogService, DashboardService, ...)
-- database/migrations — Migrations
-- database/seeders — Seeders
-- resources/views — Blade templates (admin, voter, auth)
-- routes — routes/web.php, routes/api.php
-- scripts — helper scripts (init_blockchain.php, debug_blockchain.php, ...)
-- public — public assets
-
-## Cấu hình môi trường (gợi ý .env)
-- APP_ENV=local/production
-- DB_CONNECTION=mysql
-- DB_HOST=127.0.0.1
-- DB_PORT=3306
-- DB_DATABASE=...
-- DB_USERNAME=...
-- DB_PASSWORD=...
-- SANCTUM_STATEFUL_DOMAINS=localhost
-
-## Triển khai (tóm tắt)
-1. composer install --no-dev --optimize-autoloader
-2. npm ci && npm run build
-3. cp .env.example .env && php artisan key:generate
-4. php artisan migrate --force
-5. php artisan db:seed --force (nếu cần)
-6. php artisan storage:link
-7. Cấu hình Supervisor cho queue workers
-8. Cấu hình cron: * * * * * cd /path && php artisan schedule:run >> /dev/null 2>&1
-
-## Storage
-- php artisan storage:link
-- Kiểm tra quyền truy cập (storage/ và bootstrap/cache)
-
-## Testing
-- php artisan test
-- Thêm test vào thư mục tests/
+# 👨‍💻 Thành viên
+- Trần Nguyễn Thuỵ Nhân
